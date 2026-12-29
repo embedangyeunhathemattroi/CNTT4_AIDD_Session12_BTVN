@@ -2,6 +2,7 @@
   "name": "booking-app",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
   "postCreateCommand": "npm install && npm run build",
+  "postStartCommand": "nohup npm start > /tmp/booking-app.log 2>&1 &",
   "forwardPorts": [5191],
   "portsAttributes": {
     "5191": {
