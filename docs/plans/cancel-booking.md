@@ -84,5 +84,14 @@ huỷ thật sự thành công.
   giờ, tuần sau chưa tới; bấm `Hủy lịch` ở thẻ chưa bắt đầu, chọn `Hủy các buổi
   còn lại`; tải lại trang: buổi đã bắt đầu vẫn `Đã đặt`, buổi còn lại `Đã hủy`.
 
-Làm đủ Task 1 và Task 2 theo đỏ rồi xanh (2 vòng bắt buộc theo đề). Task 3 làm
-thêm nếu còn thời gian; nếu không kịp, ghi rõ trong nhật ký là chưa làm.
+Làm đủ Task 1 và Task 2 theo đỏ rồi xanh (2 vòng bắt buộc theo đề).
+
+## Ghi chú sau khi làm xong Task 1, 2
+
+Task 3 không cần code riêng: quy tắc Task 1 kiểm trên **đúng lịch bị bấm huỷ**
+(không phân biệt scope), và một chuỗi lặp dùng chung `startTime` cho mọi buổi,
+chỉ khác `date` cách nhau 7 ngày — nên nếu buổi bị bấm huỷ chưa bắt đầu thì mọi
+buổi "theo sau" nó (`date` lớn hơn) chắc chắn cũng chưa bắt đầu. Ngược lại nếu
+người dùng bấm huỷ đúng vào buổi đã bắt đầu, request bị chặn 409 ngay từ bước
+kiểm tra buổi đó, không vào tới nhánh `following`. Vì vậy không có tình huống
+"huỷ theo sau" cần tự lọc thêm buổi đã bắt đầu — để nguyên không thêm code.
