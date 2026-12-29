@@ -1,4 +1,4 @@
-# Hướng dẫn đưa app lên mạng (Render)
+# Hướng dẫn đưa app lên mạng (Render hoặc Replit)
 
 App gồm 1 server Node (`server/index.js`) vừa phục vụ API vừa phục vụ file
 tĩnh đã build (`dist/`). Chỉ cần 1 web service, không cần dịch vụ riêng cho
@@ -26,6 +26,28 @@ frontend.
    (= `node server/index.js`). Chờ log hiện `App listening on port ...`.
 6. Mở URL Render cấp (dạng `https://<tên-service>.onrender.com`), vào thẳng
    trang `Đặt phòng họp` là app đã chạy.
+
+## Bước làm trên Replit (ít bước điền form hơn Render)
+
+Repo đã có sẵn `.replit` và `replit.nix` nên không cần tự điền Build/Start
+Command.
+
+1. Đăng nhập https://replit.com bằng tài khoản GitHub.
+2. Bấm **Create App** (hoặc **+**) → chọn **Import from GitHub**.
+3. Dán link repo này, chọn nhánh `main`, bấm **Import**.
+4. Đợi Replit tải xong, bấm nút **Run** to màu ở trên cùng.
+5. Lần đầu sẽ hơi lâu (cài `node_modules` + build frontend). Khi log hiện
+   `App listening on port 5191` là xong.
+6. Cửa sổ xem trước (Webview) bên phải tự mở link public dạng
+   `https://<tên-repl>.<username>.repl.co`. Nếu không tự mở, tìm tab
+   **Networking**/**Webview** hoặc icon 🌐 ở thanh trên để lấy link đó.
+
+**Nếu Run báo lỗi liên quan `node:sqlite` hoặc "unsupported Node version":**
+mở tab **Shell**, gõ `node --version` để xem bản đang chạy. Nếu dưới
+`22.13.0`: mở file `replit.nix`, xác nhận dòng `pkgs.nodejs_22` còn đó; nếu
+Replit báo không tìm thấy gói đó, thử đổi thành `pkgs.nodejs-22_x` hoặc tìm
+"Node.js" trong tab **Dependencies** (icon hộp vuông bên trái) và chọn bản
+22 trở lên, rồi bấm Run lại.
 
 ## Lưu ý về dữ liệu (SQLite file)
 

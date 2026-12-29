@@ -1,0 +1,9 @@
+entrypoint = "server/index.js"
+run = "npm install && npm run build && npm start"
+
+[nix]
+channel = "stable-24.05"
+
+[[ports]]
+localPort = 5191
+externalPort = 80
