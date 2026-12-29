@@ -1,0 +1,16 @@
+screenshot: C:\npm-temp\pw-driver\screenshots\01-my-bookings-initial.png
+OK - Dữ liệu bản 0.1 (Họp nhóm tuần, 14/12/2026) còn hiển thị
+screenshot: C:\npm-temp\pw-driver\screenshots\02-cancel-started-rejected.png
+OK - Huỷ lịch đã bắt đầu bị từ chối, hiện lỗi trên giao diện :: Không thể hủy lịch đã bắt đầu
+OK - Thẻ "Họp nhóm tuần" vẫn giữ trạng thái Đã đặt sau khi bị từ chối
+screenshot: C:\npm-temp\pw-driver\screenshots\03-booking-form-filled.png
+screenshot: C:\npm-temp\pw-driver\screenshots\04-booking-created.png
+OK - Đặt lịch mới cho ngày mai thành công :: Đã đặt phòng
+OK - Lịch mới "Kiểm thử trình duyệt" xuất hiện ở Lịch của tôi
+screenshot: C:\npm-temp\pw-driver\screenshots\05-cancel-upcoming-success.png
+OK - Huỷ lịch sắp tới thành công, đổi badge thành Đã hủy
+OK - Gọi huỷ lần 2 cho lịch vừa huỷ trả 409 :: {"error":"Lịch này đã được huỷ trước đó"}
+screenshot: C:\npm-temp\pw-driver\screenshots\06-final-state-after-reload.png
+OK - Sau khi tải lại trang, dữ liệu bản 0.1 (2 lịch cũ của Nam) vẫn còn
+
+=== Tổng kết: 8/8 đạt ===
