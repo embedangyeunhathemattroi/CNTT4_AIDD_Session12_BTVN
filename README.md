@@ -9,6 +9,9 @@ huỷ**. Xem chi tiết: [`CHANGELOG.md`](./CHANGELOG.md).
 
 ## Chạy ở máy
 
+Lưu ý: các lệnh dưới đây phải chạy **ngay trong thư mục `booking-app` này**
+(nơi có `package.json`), không phải ở thư mục cha `homework-session-12`.
+
 ```
 npm install
 npm test             # chạy toàn bộ test
