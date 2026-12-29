@@ -1,0 +1,115 @@
+Thử bỏ quy tắc 'không huỷ lịch đã bắt đầu'
+Ngày chạy: Tue Dec 29 12:56:33 SEAST 2026
+
+Thao tác: sửa tạm server/index.js, đổi điều kiện
+  if (isBookingStarted(existing.date, existing.startTime))
+thành
+  if (false && isBookingStarted(existing.date, existing.startTime))
+để vô hiệu hoá luật mà không xoá code (dễ khôi phục), KHÔNG commit.
+
+Kết quả npm test: test 9 ('huỷ lịch đã bắt đầu... bị từ chối 409')
+trượt với '200 !== 409' -> test bắt được lỗi ngay. Các test khác (10, 11)
+vẫn xanh vì không liên quan luật bị tắt.
+
+===== npm test output (lúc bỏ quy tắc) =====
+
+> test
+> node --test
+
+TAP version 13
+# Subtest: đặt được một lịch hợp lệ
+ok 1 - đặt được một lịch hợp lệ
+  ---
+  duration_ms: 361.1422
+  type: 'test'
+  ...
+# Subtest: giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+ok 2 - giờ kết thúc không sau giờ bắt đầu thì bị từ chối
+  ---
+  duration_ms: 13.1371
+  type: 'test'
+  ...
+# Subtest: đặt chồng giờ cùng phòng bị từ chối
+ok 3 - đặt chồng giờ cùng phòng bị từ chối
+  ---
+  duration_ms: 28.9607
+  type: 'test'
+  ...
+# Subtest: hai lịch liền kề đều được nhận
+ok 4 - hai lịch liền kề đều được nhận
+  ---
+  duration_ms: 34.5232
+  type: 'test'
+  ...
+# Subtest: chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+ok 5 - chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì
+  ---
+  duration_ms: 45.3836
+  type: 'test'
+  ...
+# Subtest: đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+ok 6 - đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày
+  ---
+  duration_ms: 28.0405
+  type: 'test'
+  ...
+# Subtest: hủy lịch chỉ đổi trạng thái, không xóa dòng
+ok 7 - hủy lịch chỉ đổi trạng thái, không xóa dòng
+  ---
+  duration_ms: 56.0358
+  type: 'test'
+  ...
+# Subtest: hủy lịch không tồn tại trả 404
+ok 8 - hủy lịch không tồn tại trả 404
+  ---
+  duration_ms: 12.2038
+  type: 'test'
+  ...
+# Subtest: huỷ lịch đã bắt đầu (bắt đầu 5 phút trước) bị từ chối 409, trạng thái DB không đổi
+not ok 9 - huỷ lịch đã bắt đầu (bắt đầu 5 phút trước) bị từ chối 409, trạng thái DB không đổi
+  ---
+  duration_ms: 311.4495
+  type: 'test'
+  location: 'C:\\Users\\TRONG TIN\\Downloads\\homework-session-12\\booking-app\\tests\\cancel-rules.test.js:26:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    200 !== 409
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 409
+  actual: 200
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/TRONG%20TIN/Downloads/homework-session-12/booking-app/tests/cancel-rules.test.js:33:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: huỷ lịch chưa bắt đầu (bắt đầu 5 phút nữa) vẫn huỷ được, trả 200
+ok 10 - huỷ lịch chưa bắt đầu (bắt đầu 5 phút nữa) vẫn huỷ được, trả 200
+  ---
+  duration_ms: 57.4248
+  type: 'test'
+  ...
+# Subtest: huỷ lịch đã huỷ (gọi huỷ lần 2) bị từ chối 409
+ok 11 - huỷ lịch đã huỷ (gọi huỷ lần 2) bị từ chối 409
+  ---
+  duration_ms: 49.5626
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 10
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 814.6932
+
+===== Khôi phục =====
+Lệnh: git restore server/index.js
+Kết quả: git status sạch, npm test lại 11/11 xanh.
