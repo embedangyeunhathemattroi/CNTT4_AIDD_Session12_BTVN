@@ -38,7 +38,7 @@ test('huỷ lịch đã bắt đầu (bắt đầu 5 phút trước) bị từ c
 
 test('huỷ lịch chưa bắt đầu (bắt đầu 5 phút nữa) vẫn huỷ được, trả 200', async () => {
   const slot = bookAroundNow(5);
-  const created = await app.book({title: 'Chưa bắt đầu', ...slot});
+  const created = await app.book({roomId: 2, title: 'Chưa bắt đầu', ...slot});
   assert.equal(created.status, 201);
   const target = (await app.listBookings()).find((item) => item.title === 'Chưa bắt đầu');
 
