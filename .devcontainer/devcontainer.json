@@ -1,0 +1,13 @@
+{
+  "name": "booking-app",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "npm install && npm run build",
+  "forwardPorts": [5191],
+  "portsAttributes": {
+    "5191": {
+      "label": "Booking app",
+      "onAutoForward": "openPreview",
+      "visibility": "public"
+    }
+  }
+}

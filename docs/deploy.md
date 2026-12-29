@@ -1,4 +1,4 @@
-# Hướng dẫn đưa app lên mạng (Render hoặc Replit)
+# Hướng dẫn đưa app lên mạng (GitHub Codespaces, Render, hoặc Replit)
 
 App gồm 1 server Node (`server/index.js`) vừa phục vụ API vừa phục vụ file
 tĩnh đã build (`dist/`). Chỉ cần 1 web service, không cần dịch vụ riêng cho
@@ -8,6 +8,26 @@ frontend.
 
 - Node.js >= 22.13.0 (dùng `node:sqlite`, cần bản Node này trở lên).
 - Repo đã public trên GitHub (Render cần quyền đọc repo để build).
+
+## Bước làm trên GitHub Codespaces (không cần tạo tài khoản mới)
+
+Dùng luôn tài khoản GitHub đang có. Repo đã có sẵn `.devcontainer/devcontainer.json`
+(Node 22, tự `npm install` + `npm run build`, tự mở cổng công khai).
+
+1. Mở trang repo trên GitHub: `https://github.com/embedangyeunhathemattroi/CNTT4_AIDD_Session12_CancelBooking`
+2. Bấm nút xanh **`<> Code`** → tab **Codespaces** → **Create codespace on main**.
+3. Đợi vài phút để Codespace dựng xong (cài Node 22 + chạy `npm install` + `npm run build`
+   tự động) — sẽ mở ra 1 cửa sổ VS Code chạy trên trình duyệt.
+4. Trong ô **Terminal** phía dưới, gõ: `npm start` rồi Enter.
+5. Khi thấy `App listening on port 5191`: mở tab **PORTS** (cạnh tab Terminal),
+   thấy dòng cổng `5191` → bấm icon 🌐 (globe) ở cột **Local Address** để mở,
+   hoặc bấm phải vào dòng đó → **Open in Browser**.
+6. Link hiện ra trên thanh địa chỉ (dạng `https://xxxxx-5191.app.github.dev`)
+   chính là link công khai — copy gửi lại cho tôi.
+
+**Nếu lần sau quay lại thấy link không chạy:** vào lại repo → tab **Code →
+Codespaces**, bấm **Resume** codespace cũ (đừng tạo codespace mới, link sẽ
+đổi), rồi gõ lại `npm start` trong Terminal.
 
 ## Bước làm trên Render (miễn phí, có web UI, không cần CLI)
 
