@@ -1,0 +1,8 @@
+Phát hành v0.2 - kiểm trước khi gắn tag
+Ngày: Tue Dec 29 13:09:22 SEAST 2026
+
+npm test: 11/11 pass
+npm run build: thành công, dist/ tạo ra 3 file
+git status sạch: có (sau khi commit docs phát hành)
+docs/deploy.md: đã viết (Render, có hướng dẫn env/disk/rollback)
+Không có khoá/token nào trong repo (chỉ dùng biến môi trường PORT/DB_PATH, không hardcode)
