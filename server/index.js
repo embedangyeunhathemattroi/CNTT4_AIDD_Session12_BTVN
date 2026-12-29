@@ -199,6 +199,9 @@ createServer(async (request, response) => {
       .prepare('SELECT id, status, series_id AS seriesId, date, start_time AS startTime FROM bookings WHERE id = ?')
       .get(bookingId);
     if (!existing) return send(response, 404, {error: 'Không tìm thấy lịch đặt'});
+    if (existing.status !== 'booked') {
+      return send(response, 409, {error: 'Lịch này đã được huỷ trước đó'});
+    }
     if (isBookingStarted(existing.date, existing.startTime)) {
       return send(response, 409, {error: 'Không thể hủy lịch đã bắt đầu'});
     }
@@ -216,10 +219,8 @@ createServer(async (request, response) => {
         );
       }
     } else {
-      if (existing.status === 'booked') {
-        db.prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?").run(bookingId);
-        cancelledIds = [bookingId];
-      }
+      db.prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?").run(bookingId);
+      cancelledIds = [bookingId];
     }
 
     return send(response, 200, {ok: true, id: bookingId, status: 'cancelled', cancelledIds});
